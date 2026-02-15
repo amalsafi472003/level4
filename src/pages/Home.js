@@ -1,4 +1,3 @@
-
 import Header from "../component/Header"
 import Footer from "../component/Footer"
 import { useAuthState } from 'react-firebase-hooks/auth';

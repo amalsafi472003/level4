@@ -1,6 +1,7 @@
-import Header from "../component/Header";
-import Footer from "../component/Footer";
-import Content from "../component/Content";
+
+import Header from "../component/Header.js";
+import Footer from "../component/Footer.js";
+import Content from "../component/Content.js";
 import { Helmet } from "react-helmet-async";
 import { useNavigate } from "react-router";
 import { useAuthState } from "react-firebase-hooks/auth";
@@ -35,7 +36,7 @@ export default function Frameworks() {
           <div>
           <Header />
           <main>
-        <p>Error: {error}</p>
+        <p>Error: {error.message}</p>
           </main>
           <Footer />
         </div>

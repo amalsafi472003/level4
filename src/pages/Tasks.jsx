@@ -3,12 +3,23 @@ import Footer from "../component/Footer.js";
 import { Helmet } from "react-helmet-async";
 import { useNavigate } from "react-router";
 import { useAuthState } from "react-firebase-hooks/auth";
-import { auth } from "../firebase/Config.js";
+import { auth, db } from "../firebase/Config.js";
 import { useEffect } from "react";
 import "./Tasks.css";
 import { Link } from "react-router";
+import Model from "../shared/Model.jsx";
+import { useState } from "react";
+import { doc, setDoc } from "firebase/firestore";
 export default function Tasks() {
   const [user, loading, error] = useAuthState(auth);
+  const [array, setArray] = useState([]);
+  const [subTask, setSubTask] = useState("");
+  const addBTN = () => {
+    array.push(subTask)
+    console.log(array)
+    setSubTask("")
+  }
+
   let navigate = useNavigate();
   useEffect(() => {
     if (!user && !loading) {
@@ -20,6 +31,10 @@ export default function Tasks() {
       }
     }
   });
+  const [showModel, setShowModel] = useState(false);
+  const closeModel = () => {
+    setShowModel(false);
+  };
   if (loading) {
     return (
       <div>
@@ -61,20 +76,74 @@ export default function Tasks() {
                 </select>
                 <button>Newest first</button>
                 <button>Oldest fist</button>
-                <button className="mt">
+                <button
+                  className="mt"
+                  onClick={() => {
+                    setShowModel(true);
+                  }}
+                >
                   Add task <i className="fas fa-plus"></i>
                 </button>
+                {showModel && (
+                  <Model closeModel={closeModel}>
+                    <div className="task-model">
+                      <input
+                        onChange={(eo) => { }}
+                        required
+                        placeholder="task :"
+                        type="text"
+                      />
+                      <div className="sub-task">
+                        <input
+                          onChange={(eo) => {
+                            setSubTask(eo.target.value)
+                          }}
+                          placeholder="sub task :"
+                          type="text"
+                          value={subTask}
+                        />
+                        <button
+                          onClick={(eo) => {
+                            eo.preventDefault();
+                            addBTN()
+                          }}
+                        >
+                          add
+                        </button>
+                      </div>
+                      {array.map((item) => (
+                        <li key={item}>{item}</li>
+                      )
+                      )}
+                      <button
+                        onClick={async (eo) => {
+                          eo.preventDefault();
+                          console.log("waiting")
+                          await setDoc(doc(db, "amal", "test123"), {
+                            userName: "amal",
+                            age: 22,
+                            married: false,
+                            websites: ["react.dev", "react.com"]
+                          });
+                          console.log("done")
+                        }}
+                      >
+                        Submit
+                      </button>
+                    </div>
+                  </Model>
+                )}
               </section>
               {/* all tasks */}
               <section className="all-task">
                 <article dir="auto" className="one-task">
-              <Link to="/edit-task">
-                  <h2>New Task</h2>
-                  <ul>
-                    <li>Sub task 1</li>
-                    <li>Sub task 2</li>
-                  </ul>
-                  <p className="time">a day ago</p>
+                  <Link to="/edit-task">
+                    <h2>New Task</h2>
+                    <ul>
+                      <li>Sub task 1</li>
+                      <li>Sub task 2</li>
+                    </ul>
+                    <p className="time">a day ago</p>
                   </Link>
                 </article>
               </section>
