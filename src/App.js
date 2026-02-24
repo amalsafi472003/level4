@@ -2,7 +2,7 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import Home from "./pages/Home";
 import Basics from "./pages/Basics";
 import Frame from "./pages/Frameworks";
-import Tasks from "./pages/Tasks.jsx";
+import Tasks from "./pages/task/Tasks.jsx";
 import Signin from "./pages/SingIn.jsx";
 import Signup from "./pages/SignUp";
 import { useContext, useEffect } from "react";
@@ -36,7 +36,7 @@ const router = createBrowserRouter([
     element: <Signup />,
   },
   {
-    path: "/edit-task",
+    path: "/edit-task/:stringId",
     element: <EditTask />,
   },
   {
